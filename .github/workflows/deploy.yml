@@ -8,6 +8,8 @@ on:
 
 env:
   NODE_VERSION: 16.x
+  # Flask 2.0.2 calls pkgutil.get_loader, which was removed in Python 3.14
+  PYTHON_VERSION: '3.12'
 
 jobs:
   build:
@@ -32,6 +34,11 @@ jobs:
 
       - name: Install Node requirements
         run: npm i
+
+      - name: Use Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install Python requirements
         run: pip install -r requirements.txt
